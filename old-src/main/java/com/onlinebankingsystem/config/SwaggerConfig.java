@@ -22,8 +22,8 @@ public class SwaggerConfig {
 				.license(new License()
 				.name("Apache 2.0")
 				.url("http://springdoc.org")))
-				.externalDocs(new ExternalDocumentation().description("Digital WitchNg")
-				.url("https://digitalwitchng.com"));
+				.externalDocs(new ExternalDocumentation().description("Millicent Banking API")
+				.url("https://github.com/millicent-eze"));
 	}
 	
 	
