@@ -54,7 +54,7 @@ jobs:
         with:
           projectBaseDir: .
           args: >
-            -Dsonar.organization=millicent-eze
+            -Dsonar.organization=millicent
             -Dsonar.projectKey=millicent-eze_My-bank-project-backend
             -Dsonar.java.binaries=target/classes
 
