@@ -76,6 +76,8 @@ jobs:
           GIT_PASSWORD: ${{ secrets.GIT_PASSWORD }}
 
         run: |
+          rm -rf kubernetes-manifest
+
           git clone https://${GIT_USERNAME}:${GIT_PASSWORD}@github.com/millicent-eze/kubernetes-manifest.git
 
           cd kubernetes-manifest
