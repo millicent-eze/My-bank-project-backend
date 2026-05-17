@@ -36,6 +36,10 @@ jobs:
         id: login-ecr
         uses: aws-actions/amazon-ecr-login@v2
 
+      # FIX ADDED HERE
+      - name: Maven build
+        run: mvn clean package -DskipTests
+
       - name: Build Docker image
         run: |
           docker build -t ${{ env.ECR_REGISTRY }}/${{ env.ECR_REPOSITORY }}:${{ env.IMAGE_TAG }} .
