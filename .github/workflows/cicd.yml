@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+
   # pull_request:
   #   branches:
   #     - cicd
@@ -78,7 +79,7 @@ jobs:
         run: |
           rm -rf kubernetes-manifest
 
-          git clone https://${GIT_USERNAME}:${GIT_PASSWORD}@github.com/millicent-eze/kubernetes-manifest.git
+          git clone https://$GIT_USERNAME:$GIT_PASSWORD@github.com/millicent-eze/kubernetes-manifest.git
 
           cd kubernetes-manifest
 
@@ -87,10 +88,8 @@ jobs:
 
           sed -i "s+${{ env.ECR_REGISTRY }}/${{ env.ECR_REPOSITORY }}:.*+${{ env.ECR_REGISTRY }}/${{ env.ECR_REPOSITORY }}:${{ env.IMAGE_TAG }}+g" ./bank-project/backendapi.yaml
 
-          cat ./bank-project/backendapi.yaml | grep -q "${{ env.ECR_REGISTRY }}/${{ env.ECR_REPOSITORY }}:${{ env.IMAGE_TAG }}"
-
           git add bank-project/backendapi.yaml
 
-          git commit -m "Update backendapi image to version ${{ env.IMAGE_TAG }}"
+          git commit -m "Update backendapi image to version ${{ env.IMAGE_TAG }}" || echo "No changes to commit"
 
           git push origin main
