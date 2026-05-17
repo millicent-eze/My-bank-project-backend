@@ -72,7 +72,7 @@ jobs:
           GIT_PASSWORD: ${{ secrets.GIT_PASSWORD }}
 
         run: |
-          git clone https://${GIT_USERNAME}:${GIT_PASSWORD}@github.com/pod9project/kubernetes-manifest.git
+          git clone https://${GIT_USERNAME}:${GIT_PASSWORD}@github.com/millicent-eze/kubernetes-manifest.git
 
           cd kubernetes-manifest
 
